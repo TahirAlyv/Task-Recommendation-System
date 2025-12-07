@@ -1,0 +1,19 @@
+<h1>Movies</h1>
+
+{% for movie in movies %}
+    <div style="margin-bottom: 20px;">
+        <img src="{{ movie.image_url }}" width="150">
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.description }}</p>
+
+        <a href="/like/{{ movie.id }}/">
+            {% if movie.id in user_likes %}
+                ❤️ Unlike
+            {% else %}
+                🤍 Like
+            {% endif %}
+        </a>
+    </div>
+{% endfor %}
+
+<a href="/recommended/">Recommended Movies</a>
